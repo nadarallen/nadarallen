@@ -131,6 +131,56 @@ class TestConfig(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_config(path)
 
+    def test_load_config_rejects_invalid_repo_name(self) -> None:
+        for bad_repo in (
+            ".",
+            "..",
+            "../other",
+            "../../users/x",
+            "owner/repo",
+            "bad repo",
+            "repo?x=1",
+            "repo\n",
+        ):
+            path = self._write_config(
+                [
+                    {
+                        "repo": bad_repo,
+                        "pitch": "Monitor",
+                        "stack": "Go",
+                        "section": "building",
+                        "demo": None,
+                    }
+                ]
+            )
+            with self.subTest(repo=bad_repo), self.assertRaises(ValueError):
+                load_config(path)
+
+    def test_load_config_rejects_unsafe_demo_url(self) -> None:
+        for bad_demo in (
+            "https://example.com/a|b",
+            "https://example.com/a)b",
+            "https://example.com/a(b",
+            "https://example.com/a b",
+            "https://example.com/a\tb",
+            "https://example.com/a\nb",
+            "https://example.com/a<b",
+            "https://example.com/a>b",
+        ):
+            path = self._write_config(
+                [
+                    {
+                        "repo": "hostpulse",
+                        "pitch": "Monitor",
+                        "stack": "Go",
+                        "section": "building",
+                        "demo": bad_demo,
+                    }
+                ]
+            )
+            with self.subTest(demo=bad_demo), self.assertRaises(ValueError):
+                load_config(path)
+
     def test_real_projects_json_is_valid(self) -> None:
         configs = load_config(Path("projects.json"))
         self.assertEqual(configs[0].repo, "hostpulse")

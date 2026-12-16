@@ -4,3 +4,8 @@
 !.env.example
 .DS_Store
 *.swp
+
+# python / tooling
+__pycache__/
+*.pyc
+.ruff_cache/

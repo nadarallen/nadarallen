@@ -24,7 +24,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -43,6 +45,8 @@ RETRY_BACKOFF_SECONDS = 0.25
 VALID_SECTIONS = frozenset({"shipped", "building"})
 START_MARKER = "<!-- projects:start -->"
 END_MARKER = "<!-- projects:end -->"
+_REPO_NAME_RE = re.compile(r"[A-Za-z0-9._-]+")
+_UNSAFE_DEMO_CHARS_RE = re.compile(r"[|()<>\s]")
 
 
 @dataclass(frozen=True)
@@ -59,7 +63,7 @@ class ProjectConfig:
 def _validate_demo(demo: object, repo: str) -> str | None:
     if demo is None:
         return None
-    if isinstance(demo, str):
+    if isinstance(demo, str) and not _UNSAFE_DEMO_CHARS_RE.search(demo):
         parsed = urlparse(demo)
         if parsed.scheme == "https" and parsed.netloc:
             return demo
@@ -73,6 +77,10 @@ def _parse_entry(raw: object, seen_repos: set[str]) -> ProjectConfig:
     repo = raw.get("repo")
     if not isinstance(repo, str) or not repo.strip():
         raise ValueError("Project entry missing non-empty 'repo' string")
+    if repo in {".", ".."} or not _REPO_NAME_RE.fullmatch(repo):
+        raise ValueError(
+            f"Project 'repo' must match ^[A-Za-z0-9._-]+$ and not be '.' or '..': {repo!r}"
+        )
     if repo in seen_repos:
         raise ValueError(f"Duplicate repo in config: {repo!r}")
     seen_repos.add(repo)
@@ -207,7 +215,12 @@ def render_section(
 
 
 def splice(readme_text: str, generated: str) -> str:
-    """Replace only the content between the projects markers in readme_text."""
+    """Replace only the content between the projects markers in readme_text.
+
+    Normalizes the spliced output to end with a single LF newline (adding one
+    if missing and collapsing extra trailing newlines), and assumes LF line
+    endings (as produced by Path.read_text() universal-newline translation).
+    """
     start_count = readme_text.count(START_MARKER)
     end_count = readme_text.count(END_MARKER)
     if start_count == 0 or end_count == 0:
@@ -302,6 +315,32 @@ def _redact_token(message: str, token: str | None) -> str:
     return message
 
 
+def _atomic_write_text(path: Path, content: str) -> None:
+    """Write content to path atomically via a same-directory temporary file."""
+    tmp_path: str | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp:
+            tmp_path = tmp.name
+            tmp.write(content)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        os.replace(tmp_path, path)
+    except BaseException:
+        if tmp_path is not None:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+        raise
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser."""
     parser = argparse.ArgumentParser(
@@ -353,7 +392,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 1 if updated_readme != original_readme else 0
 
         if updated_readme != original_readme:
-            readme_path.write_text(updated_readme, encoding="utf-8")
+            _atomic_write_text(readme_path, updated_readme)
         return 0
     except Exception as exc:  # noqa: BLE001
         safe_msg = _redact_token(str(exc), token)

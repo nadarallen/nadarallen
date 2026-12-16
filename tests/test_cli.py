@@ -306,6 +306,63 @@ class TestCLI(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertGreaterEqual(calls["count"], 3)
 
+    def test_cli_write_failure_leaves_readme_untouched(self) -> None:
+        config_path, fixture_path, readme_path = self._make_workspace()
+        original_bytes = readme_path.read_bytes()
+        before_files = sorted(p.name for p in readme_path.parent.iterdir())
+        real_named_temp = tempfile.NamedTemporaryFile
+
+        def failing_named_temp(*args: object, **kwargs: object) -> object:
+            tmp = real_named_temp(*args, **kwargs)
+            real_write = tmp.write
+
+            def partial_write(data: str) -> int:
+                real_write(data[:5])
+                raise OSError("disk full")
+
+            tmp.write = partial_write  # type: ignore[method-assign]
+            return tmp
+
+        stderr = io.StringIO()
+        with (
+            mock.patch(
+                "scripts.update_readme.tempfile.NamedTemporaryFile",
+                side_effect=failing_named_temp,
+            ),
+            redirect_stderr(stderr),
+        ):
+            rc = update_readme.main(
+                [
+                    "--offline",
+                    str(fixture_path),
+                    "--readme",
+                    str(readme_path),
+                    "--config",
+                    str(config_path),
+                ]
+            )
+
+        self.assertEqual(rc, 2)
+        self.assertEqual(readme_path.read_bytes(), original_bytes)
+        self.assertEqual(
+            sorted(p.name for p in readme_path.parent.iterdir()), before_files
+        )
+
+    def test_committed_readme_matches_offline_fixture(self) -> None:
+        repo_root = Path(__file__).resolve().parent.parent
+        rc = update_readme.main(
+            [
+                "--offline",
+                str(repo_root / "tests" / "fixtures" / "repos.json"),
+                "--check",
+                "--readme",
+                str(repo_root / "README.md"),
+                "--config",
+                str(repo_root / "projects.json"),
+            ]
+        )
+        self.assertEqual(rc, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
