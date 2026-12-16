@@ -43,11 +43,23 @@ Proposed failing test (`tests/test_cli.py`):
 def test_cli_write_failure_leaves_readme_untouched(self):
     config_path, fixture_path, readme_path = self._make_workspace()
     original = readme_path.read_text(encoding="utf-8")
+
     def partial(self_, data, *a, **k):
-        with open(self_, "w", encoding="utf-8") as fh: fh.write(data[:5])
+        with open(self_, "w", encoding="utf-8") as fh:
+            fh.write(data[:5])
         raise OSError("disk full")
+
     with mock.patch.object(Path, "write_text", partial):
-        rc = update_readme.main(["--offline", str(fixture_path), "--readme", str(readme_path), "--config", str(config_path)])
+        rc = update_readme.main(
+            [
+                "--offline",
+                str(fixture_path),
+                "--readme",
+                str(readme_path),
+                "--config",
+                str(config_path),
+            ]
+        )
     self.assertEqual(rc, 2)
     self.assertEqual(readme_path.read_text(encoding="utf-8"), original)
 ```

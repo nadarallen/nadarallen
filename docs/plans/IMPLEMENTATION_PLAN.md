@@ -24,9 +24,9 @@ The build handoff for Google Antigravity. Work **milestone by milestone, task by
 
 ## Progress checklist
 
-- [ ] **P0 Quick fixes**: [x] T0.1 [ ] T0.2 (blocked on D5)
+- [x] **P0 Quick fixes**: [x] T0.1 [x] T0.2
 - [x] **P1 Generator**: [x] T1.1 [x] T1.2 [x] T1.3 [x] T1.4
-- [ ] **P2 Automation**: [ ] T2.1
+- [x] **P2 Automation**: [x] T2.1
 - [ ] **P3 Content redesign** (blocked until the user confirms the facts file): [ ] T3.1 [ ] T3.2
 - [ ] **P4 Repo hygiene report**: [ ] T4.1
 - [ ] **P5 Manual steps checklist**: [ ] T5.1
@@ -72,7 +72,7 @@ The build handoff for Google Antigravity. Work **milestone by milestone, task by
 ### T1.2 Status derivation and table rendering
 - **Files:** `scripts/update_readme.py`, `tests/test_render.py`.
 - **Code:**
-  - `derive_status(repo_json, latest_release_json | None) -> str`. It returns `released vX.Y.Z` when a non-draft, non-prerelease release exists. Otherwise it uses a `status-in-progress` or `status-planning` topic. Otherwise `planning`.
+  - `derive_status(repo_json, latest_release_json | None) -> str`. It returns `released vX.Y.Z` when a non-draft, non-prerelease release exists. Otherwise it uses a `status-in-progress` or `status-planning` topic. Otherwise `in progress` when the repo has a detected language. Otherwise `planning`.
   - `render_section(section, configs, repo_data) -> str` returns a Markdown table: Project (link) | What it does | Stack | Status, plus a Demo link when set.
   - Escape `|` in text. Sorting follows config order. Never include stars, followers or counts.
 - **Tests:**

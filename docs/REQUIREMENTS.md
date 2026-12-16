@@ -7,7 +7,7 @@ _Owner: coordinator. IDs are stable. Never drop a requirement during compaction.
 |---|---|---|---|
 | FR-1 | Above the fold: name, a one-line pitch, what I'm looking for (remote backend / full-stack / security roles and internships), and links (LinkedIn, GitHub repos, and contact per D1). | must | user 2026-12-16 |
 | FR-2 | Featured projects: up to 6 cards or rows, each with a one-line outcome, stack, and a link (plus a live demo link where one exists and returns HTTP 200). | must | user; private audit §1.3 |
-| FR-3 | Honest status for every listed project. The status (`planning`, `in progress`, `released vX.Y.Z`) comes from data (latest GitHub release, or a `status-*` topic), never typed by hand. hostpulse must show `released v0.1.0` now. | must | audit 2026-12-16 |
+| FR-3 | Honest status for every listed project. The status (`planning`, `in progress`, `released vX.Y.Z`) comes from data (latest GitHub release, else a `status-*` topic, else `in progress` when GitHub detects code in the repo), never typed by hand. hostpulse must show `released v0.1.0` now. | must | audit 2026-12-16 |
 | FR-4 | A generator (`scripts/update_readme.py`) rewrites only the text between `<!-- projects:start -->` and `<!-- projects:end -->`, from `projects.json` (which repos, order, pitch overrides) plus the GitHub REST API. It is idempotent: an unchanged input gives a byte-identical README. | must | design |
 | FR-5 | A scheduled GitHub Action (daily, plus `workflow_dispatch`) runs the generator and commits only when the README changed. It uses `GITHUB_TOKEN` only; no personal token. | must | design |
 | FR-6 | Highlights: internships, leadership, CTF results and certifications, using only lines the user confirmed in the private facts file. | must | resume |
