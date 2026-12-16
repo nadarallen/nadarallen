@@ -5,7 +5,7 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 ## Handoff
 - **Goal right now:** make the GitHub profile a strong, honest landing page before the user resumes job applications. **Priority: high.**
 - **Last verified state (2026-12-16):** the profile README exists and is public. It lists 8 portfolio repos as "planning / in progress" (T0.1 fixed: hostpulse shows released v0.1.0) and 4 shipped repos. Planning docs are committed (`docs/plans/IMPLEMENTATION_PLAN.md`, P0–P5, 11 tasks).
-- **Next action (2026-12-16):** P1 merged and pushed (user accepted plain "planning" statuses). Next: T0.2 (BMC badge; push only once the page returns 200), then P2 → P4 → P5.
+- **Next action (HOLD, 2026-12-16):** P1 merged and pushed (e923919; user accepted plain "planning" statuses). T0.2 and P2 were delegated in parallel; both failed on the Antigravity quota with no changes, and their worktrees were removed. HOLD on the user's instruction: no delegate_task and no push until an explicit RESUME (quota resets about 13:46 IST). On RESUME: re-delegate T0.2 and P2 with the same briefs, run qa-reviewer on P2, push T0.2 only once buymeacoffee.com/allensalmo returns 200 (404 so far). Then P4 → P5.
 - **Blockers:** T0.2 push is gated on `https://buymeacoffee.com/allensalmo` returning HTTP 200 (404 on 2026-12-16); T0.2 is delegated after P1 merges because both own README.md. P3 needs only the user's ticks in the private facts file.
 - **Decisions answered (2026-12-16):** D1 = LinkedIn + `allensalmo@outlook.com` (no phone). D3 = "Allen Salmo" in the README header; the user renames the GitHub account manually (goes in P5's MANUAL_STEPS.md). D5 = BMC username `allensalmo`.
 
