@@ -16,15 +16,14 @@ security and DevOps: building services that are tested, observable and safe by d
 - **Security practice:** Argon2id password hashing, RBAC, CSRF/SSRF protection, input sanitisation, rate limiting
 - **Learning now (via the projects below):** Go, PostgreSQL + pgvector, Prometheus, SARIF
 
-## Projects (planning / in progress)
+## Projects
 
-These repositories currently contain the design, requirements and implementation plan. They are being built
-in the open, and each README says plainly what works yet.
+These projects are built in the open, and each README says plainly what works so far.
 
-<!-- portfolio-new -->
+<!-- projects:start -->
 | Project | What it will be | Stack | Status |
 |---|---|---|---|
-| [hostpulse](https://github.com/nadarallen/hostpulse) | Single static binary that monitors a Linux host, its Docker containers and endpoints, with Prometheus metrics, a Grafana dashboard and a check CLI | Go | planning / in progress |
+| [hostpulse](https://github.com/nadarallen/hostpulse) | Single static binary that monitors a Linux host, its Docker containers and endpoints, with Prometheus metrics, a Grafana dashboard and a check CLI | Go | [released v0.1.0](https://github.com/nadarallen/hostpulse/releases/tag/v0.1.0) |
 | [websec-audit](https://github.com/nadarallen/websec-audit) | Passive web-security posture auditor CLI: headers, CSP, HSTS, CORS, cookies, TLS; table, JSON and SARIF output for CI | Rust | planning / in progress |
 | [pinhttpx](https://github.com/nadarallen/pinhttpx) | SSRF-safe httpx transports and clients: validate every resolved IP, pin the connection against DNS rebinding, re-check redirects | Python | planning / in progress |
 | [envguard](https://github.com/nadarallen/envguard) | Zero-dependency CLI + library that validates `.env` files against a typed schema and catches drift and leaked secrets | TypeScript | planning / in progress |
@@ -32,7 +31,7 @@ in the open, and each README says plainly what works yet.
 | [ragdesk](https://github.com/nadarallen/ragdesk) | Self-hostable chat-with-your-docs API with hybrid search, cited answers, eval in CI and free-tier LLM budget guards | Python, FastAPI, pgvector | planning / in progress |
 | [ctf-arena](https://github.com/nadarallen/ctf-arena) | Lightweight Jeopardy-style CTF platform for college clubs: hashed flags, rate limiting, live SSE scoreboard, YAML challenge import | Next.js, PostgreSQL | planning / in progress |
 | [pulseboard](https://github.com/nadarallen/pulseboard) | Status page and incident tracker: uptime checks, incident timelines and Prometheus Alertmanager ingest | Next.js, PostgreSQL | planning / in progress |
-<!-- /portfolio-new -->
+<!-- projects:end -->
 
 ## Existing work
 
