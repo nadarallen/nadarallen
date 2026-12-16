@@ -31,7 +31,7 @@ _Owner: coordinator. IDs are stable. Never drop a requirement during compaction.
 - **D1 (answered 2026-12-16):** show LinkedIn (linkedin.com/in/allen-salmo) and the resume email `allensalmo@outlook.com`. No other email; never the phone number.
 - **D2:** Stats widgets (for example github-readme-stats)? Default: no. With 0 stars and few followers they look weak, and they load from third-party servers.
 - **D3 (answered 2026-12-16):** the display name is "Allen Salmo". The README header becomes `# Hi, I'm Allen Salmo` (P3). The user changes the GitHub account name ("Salmo.dev") manually in Settings → Public profile → Name; listed in `docs/MANUAL_STEPS.md` (P5). The coordinator does not change it.
-- **D5 (answered 2026-12-16):** Buy Me a Coffee username `allensalmo` (badge → `https://buymeacoffee.com/allensalmo`, `.github/FUNDING.yml`: `buy_me_a_coffee: allensalmo`). As of 2026-12-16 the page returns HTTP 404, so T0.2 is not pushed until it returns 200. Payout to India/PayPal is still [VERIFY] by the user.
+- **D5 (answered 2026-12-16):** Buy Me a Coffee username `allensalmo` (badge → `https://buymeacoffee.com/allensalmo`, `.github/FUNDING.yml`: `buy_me_a_coffee: allensalmo`). As of 2026-12-16 the page returns HTTP 404, so T0.2 is not pushed until it returns 200. The page returned HTTP 200 later that day and T0.2 was pushed. Payout to India/PayPal is still [VERIFY] by the user.
 - **D4:** Which old repos to archive, make private, or describe? Decided per item from the FR-8 report.
 
 ## Change log
