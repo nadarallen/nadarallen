@@ -34,6 +34,9 @@ _Owner: coordinator. IDs are stable. Never drop a requirement during compaction.
 - **D5 (answered 2026-12-16):** Buy Me a Coffee username `allensalmo` (badge → `https://buymeacoffee.com/allensalmo`, `.github/FUNDING.yml`: `buy_me_a_coffee: allensalmo`). As of 2026-12-16 the page returns HTTP 404, so T0.2 is not pushed until it returns 200. The page returned HTTP 200 later that day and T0.2 was pushed. Payout to India/PayPal is still [VERIFY] by the user.
 - **D4:** Which old repos to archive, make private, or describe? Decided per item from the FR-8 report.
 
+- **D6 (open):** list `power-quality-detector-and-classifier` (public, Python, not in `projects.json`) on the profile? `quishcheck`, `hookbastion` and `sarifdesk` were empty on 2026-12-16; revisit once they have code.
+- **D7 (open):** FR-2 says up to 6 featured rows, but the README has 8 building plus 4 shipped. Raise the cap (suggested) or choose which 6?
+
 ## Change log
 - 2026-12-16: project created and requirements written (coordinator).
 - 2026-12-16: D1 answered (LinkedIn + allensalmo@outlook.com) and D3 answered ("Allen Salmo"; account name changed manually by the user). Relayed from the job-agent coordinator thread (coordinator).

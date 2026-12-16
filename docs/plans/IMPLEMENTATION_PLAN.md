@@ -27,11 +27,14 @@ The build handoff for Google Antigravity. Work **milestone by milestone, task by
 - [x] **P0 Quick fixes**: [x] T0.1 [x] T0.2
 - [x] **P1 Generator**: [x] T1.1 [x] T1.2 [x] T1.3 [x] T1.4
 - [x] **P2 Automation**: [x] T2.1
-- [ ] **P3 Content redesign** (blocked until the user confirms the facts file): [ ] T3.1 [ ] T3.2
+- [ ] **P3 Content redesign**: [ ] T3.0 [ ] T3.2 · T3.1 [ ] (highlights and badges; blocked until the user confirms the facts file)
 - [ ] **P4 Repo hygiene report**: [ ] T4.1
 - [ ] **P5 Manual steps checklist**: [ ] T5.1
+- [ ] **P6 Hardening**: [ ] T6.1 [ ] T6.2 [ ] T6.3
 
-6 milestones (P0–P5), 11 tasks.
+7 milestones (P0–P6), 15 tasks.
+
+**Order of the remaining tasks** (profile-visible work first): T3.0 → T3.2 → T6.1 → T6.2 → T6.3 → T4.1 → T5.1. T3.1 runs whenever the facts file is confirmed.
 
 ---
 
@@ -120,7 +123,13 @@ The build handoff for Google Antigravity. Work **milestone by milestone, task by
   - `test_workflow_permissions_minimal`
 - **DoD:** the coordinator triggers one `workflow_dispatch` run after the user approves the push, and confirms it ends green with no commit (nothing changed) or exactly one README commit.
 
-## P3: Content redesign (BLOCKED until the user confirms `~/.config/jobagent/career/github-profile-facts.md`)
+## P3: Content redesign (only T3.1 is blocked, on `~/.config/jobagent/career/github-profile-facts.md`)
+
+### T3.0 Name, contact and content guards (unblocked: D1 and D3 are answered)
+- **Files:** `README.md` (outside the generated markers), `tests/test_readme_content.py`.
+- **Change:** the header becomes `# Hi, I'm Allen Salmo`. The link line holds LinkedIn and `allensalmo@outlook.com` (a `mailto:` link). No phone number. Change nothing else.
+- **Tests:** `test_readme_has_no_phone_or_local_paths`, `test_all_images_have_alt_text`, `test_readme_line_budget` (≤ 120 lines), `test_markers_present_once`, `test_only_allowed_email_present`.
+- **DoD:** the existing coffee-link test still passes.
 
 ### T3.1 Header, looking-for, highlights
 - **Files:** `README.md` (outside the generated markers).
@@ -141,17 +150,21 @@ The build handoff for Google Antigravity. Work **milestone by milestone, task by
 - **Files:** `README.md`, `scripts/update_readme.py` (renders two sections, "Shipped" and "Building now", inside the markers), tests in `tests/test_render.py`:
   - `test_render_two_sections_order`
   - `test_shipped_section_omits_status_column`
+- **Also:** the hand-written "Existing work" section is removed, so nothing is listed twice. First carry its team credits into the `projects.json` pitches ("team project" for Text_Distance_Rust, "built with a four-person team" for Etamax2026); the current pitches drop them.
+- **Demo links:** set `demo` for Text_Distance_Rust (`https://text-distance-rust.vercel.app`) and Etamax2026 (`https://etamax2026.in`). Check both return HTTP 200 before committing (both did on 2026-12-16).
+- **API:** shipped rows need no status, so the generator keeps fetching only `building` repos.
 - **DoD:** Etamax2026, Text_Distance_Rust, My-Blog and Tea appear under "Shipped". The portfolio repos appear under "Building now" with live statuses.
 
 ## P4: Repo hygiene report
 
 ### T4.1 Report (no changes to any repo)
 - **Files:** `scripts/repo_audit.py` (stdlib, read-only API), `docs/repo-hygiene.md` (generated), `tests/test_repo_audit.py`.
+- **Pinned repos** come only from GraphQL, which is an HTTP POST and needs a token. Allow exactly one POST to `/graphql` carrying a `query` (never a `mutation`); everything else is GET.
 - **Report:** one row per public repo (forks marked): description, topics, licence, last push, pinned?, plus a proposed action (`describe: "..."`, `add topics`, `add LICENSE (MIT?)`, `archive`, `make private`, `keep`). Proposals come from the private audit's §1.3 items 3 and 12, but the report must not quote it. Fork repos are proposed for unpinning only.
 - **Tests:**
   - `test_audit_marks_forks`
   - `test_audit_flags_missing_description_and_license`
-  - `test_audit_is_read_only` (the client only issues GET requests)
+  - `test_audit_is_read_only` (only GET requests, plus the one GraphQL query; no `mutation`)
 - **DoD:** the report exists. Applying anything is a **coordinator** step done with `gh`, item by item, after the user approves each row (D4). Antigravity never edits other repos.
 
 ## P5: Manual steps checklist
@@ -159,11 +172,32 @@ The build handoff for Google Antigravity. Work **milestone by milestone, task by
 ### T5.1 `docs/MANUAL_STEPS.md`
 - Covers things the user does in the GitHub UI, because GitHub has no API for them:
   - Pin 6 repos. Proposed: hostpulse, Etamax2026, Text_Distance_Rust, My-Blog, tea-social-mern, and websec-audit or pinhttpx once released.
-  - Unpin the two forks and Fest-OC-Attendence-App.
-  - Optional display-name change (D3), bio, location and website fields.
+  - Unpin the two forks, Fest-OC-Attendence-App and Mobsec (all four were pinned on 2026-12-16).
+  - Set the account name to "Allen Salmo" (Settings → Public profile → Name; it was "Salmo.dev" on 2026-12-16).
+  - Note that GitHub may disable the scheduled workflow after 60 days without repository activity, and where to re-enable it.
+  - The Sponsor button needs no step: GitHub already reports the Buy Me a Coffee funding link.
+  - Bio, location and website fields (location and website were empty on 2026-12-16).
   - Turn on "Show private contributions" if wanted.
 - Each step has where to click and why.
 - **Tests:** none. The DoD is the coordinator's review.
+
+## P6: Hardening (from the P1 and P2 reviews in `docs/progress/reviews/`)
+
+### T6.1 CI on every push and pull request
+- **Files:** `.github/workflows/ci.yml`, `tests/test_workflow.py`.
+- **Behaviour:** on `push` and `pull_request`: unit tests, `ruff check`, `ruff format --check`, the offline `--check` and actionlint. `permissions: contents: read`, `timeout-minutes: 5`, actions pinned to full SHAs, tool versions pinned. Today only `scripts/**` and `projects.json` changes run any test.
+- **Tests:** the pin test covers every workflow file; `test_ci_permissions_read_only`.
+- **DoD:** the first run on `main` is green.
+
+### T6.2 Test gaps
+- **Files:** `tests/`, the docstring of `scripts/update_readme.py`.
+- **Change:** add `language` to `tests/fixtures/repos.json` and the docstring; a golden test that the committed fixture, `projects.json` and `README.md` agree; `test_status_non_string_language_is_planning`; workflow tests for the cron, concurrency, timeout, diff guard and main-only condition, with paths anchored to the repo root; a plain `TemporaryDirectory` cleanup in `tests/test_cli.py`.
+- **DoD:** all pass from the repo root and from `tests/`'s parent path given as `-s`.
+
+### T6.3 Generator and workflow nits
+- **Files:** `scripts/update_readme.py`, `.github/workflows/update-readme.yml`, `tests/`.
+- **Change:** `splice` leaves bytes outside the markers alone; `load_config` rejects unknown keys; the `v` prefix is added only to tags that start with a digit; checkout uses `persist-credentials: false` with an authenticated push; the workflow also triggers on changes to itself.
+- **Tests:** one per behaviour.
 
 ---
 

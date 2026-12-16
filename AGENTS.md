@@ -12,9 +12,9 @@ when the project needs a project-specific version of it. This file adds the proj
 3. Plan the work, delegate it (section 4 of the global protocol), integrate the results, then update TASKS.md.
 
 ## Commands
-- Setup: _to be defined by devops-dev_
-- Test: _to be defined by devops-dev_
-- Run: _fill in once the project has a runnable entry point_
+- Setup: none (Python 3.12, stdlib only)
+- Test: `python3 -m unittest discover -s tests -v`, then `uvx ruff check . && uvx ruff format --check .`
+- Run: `python3 scripts/update_readme.py` (add `--offline tests/fixtures/repos.json --check` for no network)
 
 ## Module ownership
 The architect fills this table in at the first architecture task. Two writers never own the same path.
