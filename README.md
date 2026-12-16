@@ -6,6 +6,8 @@ security and DevOps: building services that are tested, observable and safe by d
 
 [LinkedIn](https://www.linkedin.com/in/allen-salmo/)
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/allensalmo)
+
 ## Tech I've used in my repositories
 
 - **Languages:** Python, JavaScript, TypeScript, Rust
