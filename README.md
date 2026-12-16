@@ -24,13 +24,13 @@ These projects are built in the open, and each README says plainly what works so
 | Project | What it will be | Stack | Status |
 |---|---|---|---|
 | [hostpulse](https://github.com/nadarallen/hostpulse) | Single static binary that monitors a Linux host, its Docker containers and endpoints, with Prometheus metrics, a Grafana dashboard and a check CLI | Go | [released v0.1.0](https://github.com/nadarallen/hostpulse/releases/tag/v0.1.0) |
-| [websec-audit](https://github.com/nadarallen/websec-audit) | Passive web-security posture auditor CLI: headers, CSP, HSTS, CORS, cookies, TLS; table, JSON and SARIF output for CI | Rust | planning / in progress |
-| [pinhttpx](https://github.com/nadarallen/pinhttpx) | SSRF-safe httpx transports and clients: validate every resolved IP, pin the connection against DNS rebinding, re-check redirects | Python | planning / in progress |
-| [envguard](https://github.com/nadarallen/envguard) | Zero-dependency CLI + library that validates `.env` files against a typed schema and catches drift and leaked secrets | TypeScript | planning / in progress |
-| [ratelimitd](https://github.com/nadarallen/ratelimitd) | Distributed rate limiter: token bucket, GCRA and sliding-window log over in-memory or Redis (atomic Lua), HTTP/gRPC APIs | Go | planning / in progress |
-| [ragdesk](https://github.com/nadarallen/ragdesk) | Self-hostable chat-with-your-docs API with hybrid search, cited answers, eval in CI and free-tier LLM budget guards | Python, FastAPI, pgvector | planning / in progress |
-| [ctf-arena](https://github.com/nadarallen/ctf-arena) | Lightweight Jeopardy-style CTF platform for college clubs: hashed flags, rate limiting, live SSE scoreboard, YAML challenge import | Next.js, PostgreSQL | planning / in progress |
-| [pulseboard](https://github.com/nadarallen/pulseboard) | Status page and incident tracker: uptime checks, incident timelines and Prometheus Alertmanager ingest | Next.js, PostgreSQL | planning / in progress |
+| [websec-audit](https://github.com/nadarallen/websec-audit) | Passive web-security posture auditor CLI: headers, CSP, HSTS, CORS, cookies, TLS; table, JSON and SARIF output for CI | Rust | planning |
+| [pinhttpx](https://github.com/nadarallen/pinhttpx) | SSRF-safe httpx transports and clients: validate every resolved IP, pin the connection against DNS rebinding, re-check redirects | Python | planning |
+| [envguard](https://github.com/nadarallen/envguard) | Zero-dependency CLI + library that validates `.env` files against a typed schema and catches drift and leaked secrets | TypeScript | planning |
+| [ratelimitd](https://github.com/nadarallen/ratelimitd) | Distributed rate limiter: token bucket, GCRA and sliding-window log over in-memory or Redis (atomic Lua), HTTP/gRPC APIs | Go | planning |
+| [ragdesk](https://github.com/nadarallen/ragdesk) | Self-hostable chat-with-your-docs API with hybrid search, cited answers, eval in CI and free-tier LLM budget guards | Python, FastAPI, pgvector | planning |
+| [ctf-arena](https://github.com/nadarallen/ctf-arena) | Lightweight Jeopardy-style CTF platform for college clubs: hashed flags, rate limiting, live SSE scoreboard, YAML challenge import | Next.js, PostgreSQL | planning |
+| [pulseboard](https://github.com/nadarallen/pulseboard) | Status page and incident tracker: uptime checks, incident timelines and Prometheus Alertmanager ingest | Next.js, PostgreSQL | planning |
 <!-- projects:end -->
 
 ## Existing work

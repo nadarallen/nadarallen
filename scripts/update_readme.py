@@ -1,8 +1,33 @@
-"""Generate the projects section of the profile README from projects.json and GitHub data."""
+"""Generate the projects section of the profile README from projects.json and GitHub data.
+
+Offline fixture format (JSON object keyed by repository name):
+{
+  "<repo>": {
+    "repo": {
+      "name": "<repo>",
+      "html_url": "https://github.com/nadarallen/<repo>",
+      "description": "...",
+      "topics": ["..."]
+    },
+    "release": {
+      "tag_name": "vX.Y.Z",
+      "html_url": "https://github.com/nadarallen/<repo>/releases/tag/vX.Y.Z",
+      "draft": false,
+      "prerelease": false
+    } | null
+  }
+}
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,6 +35,11 @@ from typing import Any
 from urllib.parse import urlparse
 
 GITHUB_OWNER = "nadarallen"
+GITHUB_API_BASE = "https://api.github.com"
+GITHUB_API_VERSION = "2022-11-28"
+REQUEST_TIMEOUT_SECONDS = 10
+MAX_5XX_RETRIES = 2
+RETRY_BACKOFF_SECONDS = 0.25
 VALID_SECTIONS = frozenset({"shipped", "building"})
 START_MARKER = "<!-- projects:start -->"
 END_MARKER = "<!-- projects:end -->"
@@ -196,3 +226,140 @@ def splice(readme_text: str, generated: str) -> str:
     middle = f"\n{body}\n" if body else "\n"
     result = f"{prefix}{middle}{suffix}"
     return result.rstrip("\n") + "\n"
+
+
+def _github_headers(token: str | None) -> dict[str, str]:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": f"{GITHUB_OWNER}-readme-generator",
+        "X-GitHub-Api-Version": GITHUB_API_VERSION,
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+def _get_json(
+    url: str,
+    headers: Mapping[str, str],
+    *,
+    allow_404: bool = False,
+) -> dict[str, Any] | None:
+    req = urllib.request.Request(url, headers=dict(headers), method="GET")
+    for attempt in range(MAX_5XX_RETRIES + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SECONDS) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise TypeError(f"Expected JSON object from {url}")
+                return payload
+        except urllib.error.HTTPError as exc:
+            code = exc.code
+            exc.close()
+            if allow_404 and code == 404:
+                return None
+            if 500 <= code < 600 and attempt < MAX_5XX_RETRIES:
+                time.sleep(RETRY_BACKOFF_SECONDS * (attempt + 1))
+                continue
+            raise RuntimeError(
+                f"GitHub API request failed with HTTP {code} for {url}"
+            ) from exc
+    return None
+
+
+def fetch_repo_data(
+    configs: Sequence[ProjectConfig],
+    *,
+    token: str | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Fetch repository metadata and latest release for building configs from GitHub."""
+    headers = _github_headers(token)
+    data: dict[str, dict[str, Any]] = {}
+    for cfg in configs:
+        if cfg.section != "building":
+            continue
+        repo_url = f"{GITHUB_API_BASE}/repos/{GITHUB_OWNER}/{cfg.repo}"
+        release_url = f"{repo_url}/releases/latest"
+        repo_json = _get_json(repo_url, headers)
+        release_json = _get_json(release_url, headers, allow_404=True)
+        data[cfg.repo] = {"repo": repo_json, "release": release_json}
+    return data
+
+
+def load_fixture(path: str | Path) -> dict[str, dict[str, Any]]:
+    """Load offline repository and release data from a JSON fixture file."""
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise TypeError(
+            "Offline fixture JSON root must be an object keyed by repo name"
+        )
+    return raw
+
+
+def _redact_token(message: str, token: str | None) -> str:
+    if token:
+        return message.replace(token, "***")
+    return message
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Create CLI argument parser."""
+    parser = argparse.ArgumentParser(
+        description="Update the projects section in README.md from projects.json.",
+    )
+    parser.add_argument(
+        "--offline",
+        metavar="FIXTURE",
+        help="Read GitHub repository data from an offline JSON fixture instead of calling the API.",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Exit 1 if README.md would change without modifying it.",
+    )
+    parser.add_argument(
+        "--readme",
+        default="README.md",
+        help="Path to the README file to update (default: README.md).",
+    )
+    parser.add_argument(
+        "--config",
+        default="projects.json",
+        help="Path to the projects config file (default: projects.json).",
+    )
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """CLI entry point returning 0 on success, 1 on check diff, 2 on error."""
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    token = os.environ.get("GITHUB_TOKEN") or None
+
+    try:
+        configs = load_config(args.config)
+        readme_path = Path(args.readme)
+        original_readme = readme_path.read_text(encoding="utf-8")
+
+        if args.offline:
+            repo_data: Mapping[str, Mapping[str, Any]] = load_fixture(args.offline)
+        else:
+            repo_data = fetch_repo_data(configs, token=token)
+
+        generated = render_section("building", configs, repo_data)
+        updated_readme = splice(original_readme, generated)
+
+        if args.check:
+            return 1 if updated_readme != original_readme else 0
+
+        if updated_readme != original_readme:
+            readme_path.write_text(updated_readme, encoding="utf-8")
+        return 0
+    except Exception as exc:  # noqa: BLE001
+        safe_msg = _redact_token(str(exc), token)
+        print(f"error: {safe_msg}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

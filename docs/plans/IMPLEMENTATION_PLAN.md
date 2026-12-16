@@ -25,7 +25,7 @@ The build handoff for Google Antigravity. Work **milestone by milestone, task by
 ## Progress checklist
 
 - [ ] **P0 Quick fixes**: [x] T0.1 [ ] T0.2 (blocked on D5)
-- [ ] **P1 Generator**: [x] T1.1 [x] T1.2 [x] T1.3 [ ] T1.4
+- [x] **P1 Generator**: [x] T1.1 [x] T1.2 [x] T1.3 [x] T1.4
 - [ ] **P2 Automation**: [ ] T2.1
 - [ ] **P3 Content redesign** (blocked until the user confirms the facts file): [ ] T3.1 [ ] T3.2
 - [ ] **P4 Repo hygiene report**: [ ] T4.1
