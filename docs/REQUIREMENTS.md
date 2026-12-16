@@ -28,11 +28,13 @@ _Owner: coordinator. IDs are stable. Never drop a requirement during compaction.
 | NFR-6 | The generator handles API failure safely: on any error it exits non-zero and leaves the README untouched. | unit-tested | design |
 
 ## Open questions (decisions for the user)
-- **D1:** Contact email on the profile? Options: none (LinkedIn only), or the application email from the resume. Default: none until answered.
+- **D1 (answered 2026-12-16):** show LinkedIn (linkedin.com/in/allen-salmo) and the resume email `allensalmo@outlook.com`. No other email; never the phone number.
 - **D2:** Stats widgets (for example github-readme-stats)? Default: no. With 0 stars and few followers they look weak, and they load from third-party servers.
-- **D3:** Change the GitHub display name from "Salmo.dev" to "Allen Nadar" to match the resume and LinkedIn? This is a manual setting. Default: leave it to the user.
-- **D5:** The Buy Me a Coffee username (the user creates the free account at buymeacoffee.com). Before relying on it, check that BMC can pay out to an Indian bank account or PayPal [VERIFY]. If it can't, GitHub Sponsors or Ko-fi are the free alternatives. Default: blocked until the username is given.
+- **D3 (answered 2026-12-16):** the display name is "Allen Salmo". The README header becomes `# Hi, I'm Allen Salmo` (P3). The user changes the GitHub account name ("Salmo.dev") manually in Settings → Public profile → Name; listed in `docs/MANUAL_STEPS.md` (P5). The coordinator does not change it.
+- **D5 (answered 2026-12-16):** Buy Me a Coffee username `allensalmo` (badge → `https://buymeacoffee.com/allensalmo`, `.github/FUNDING.yml`: `buy_me_a_coffee: allensalmo`). As of 2026-12-16 the page returns HTTP 404, so T0.2 is not pushed until it returns 200. Payout to India/PayPal is still [VERIFY] by the user.
 - **D4:** Which old repos to archive, make private, or describe? Decided per item from the FR-8 report.
 
 ## Change log
 - 2026-12-16: project created and requirements written (coordinator).
+- 2026-12-16: D1 answered (LinkedIn + allensalmo@outlook.com) and D3 answered ("Allen Salmo"; account name changed manually by the user). Relayed from the job-agent coordinator thread (coordinator).
+- 2026-12-16: D5 answered (BMC username `allensalmo`; page 404 at time of answer, so the push is gated on HTTP 200) (coordinator).
