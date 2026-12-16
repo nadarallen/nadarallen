@@ -42,6 +42,29 @@ class TestRender(unittest.TestCase):
         )
         self.assertEqual(derive_status(None, None), "planning")
 
+    def test_status_from_language_in_progress(self) -> None:
+        self.assertEqual(
+            derive_status({"topics": [], "language": "Rust"}, None),
+            "in progress",
+        )
+
+    def test_status_topic_planning_overrides_language(self) -> None:
+        self.assertEqual(
+            derive_status({"topics": ["status-planning"], "language": "Rust"}, None),
+            "planning",
+        )
+
+    def test_status_null_or_empty_language_is_planning(self) -> None:
+        self.assertEqual(
+            derive_status({"topics": [], "language": None}, None), "planning"
+        )
+        self.assertEqual(
+            derive_status({"topics": [], "language": ""}, None), "planning"
+        )
+        self.assertEqual(
+            derive_status({"topics": [], "language": "   "}, None), "planning"
+        )
+
     def test_render_links_and_escapes_pipes(self) -> None:
         configs = [
             ProjectConfig(

@@ -135,7 +135,7 @@ def derive_status(
     repo_json: Mapping[str, Any] | None,
     latest_release_json: Mapping[str, Any] | None,
 ) -> str:
-    """Derive honest project status from latest release or repo topics."""
+    """Derive honest project status from release, repo topics, or language."""
     release = _valid_release(latest_release_json)
     if release is not None:
         tag = str(release["tag_name"]).strip()
@@ -148,6 +148,10 @@ def derive_status(
         return "in progress"
     if "status-planning" in topics:
         return "planning"
+
+    language = repo_json.get("language") if isinstance(repo_json, Mapping) else None
+    if isinstance(language, str) and language.strip():
+        return "in progress"
     return "planning"
 
 
