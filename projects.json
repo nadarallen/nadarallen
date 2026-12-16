@@ -1,0 +1,86 @@
+[
+  {
+    "repo": "hostpulse",
+    "pitch": "Single static binary that monitors a Linux host, its Docker containers and endpoints, with Prometheus metrics, a Grafana dashboard and a check CLI",
+    "stack": "Go",
+    "section": "building",
+    "demo": null
+  },
+  {
+    "repo": "websec-audit",
+    "pitch": "Passive web-security posture auditor CLI: headers, CSP, HSTS, CORS, cookies, TLS; table, JSON and SARIF output for CI",
+    "stack": "Rust",
+    "section": "building",
+    "demo": null
+  },
+  {
+    "repo": "pinhttpx",
+    "pitch": "SSRF-safe httpx transports and clients: validate every resolved IP, pin the connection against DNS rebinding, re-check redirects",
+    "stack": "Python",
+    "section": "building",
+    "demo": null
+  },
+  {
+    "repo": "envguard",
+    "pitch": "Zero-dependency CLI + library that validates `.env` files against a typed schema and catches drift and leaked secrets",
+    "stack": "TypeScript",
+    "section": "building",
+    "demo": null
+  },
+  {
+    "repo": "ratelimitd",
+    "pitch": "Distributed rate limiter: token bucket, GCRA and sliding-window log over in-memory or Redis (atomic Lua), HTTP/gRPC APIs",
+    "stack": "Go",
+    "section": "building",
+    "demo": null
+  },
+  {
+    "repo": "ragdesk",
+    "pitch": "Self-hostable chat-with-your-docs API with hybrid search, cited answers, eval in CI and free-tier LLM budget guards",
+    "stack": "Python, FastAPI, pgvector",
+    "section": "building",
+    "demo": null
+  },
+  {
+    "repo": "ctf-arena",
+    "pitch": "Lightweight Jeopardy-style CTF platform for college clubs: hashed flags, rate limiting, live SSE scoreboard, YAML challenge import",
+    "stack": "Next.js, PostgreSQL",
+    "section": "building",
+    "demo": null
+  },
+  {
+    "repo": "pulseboard",
+    "pitch": "Status page and incident tracker: uptime checks, incident timelines and Prometheus Alertmanager ingest",
+    "stack": "Next.js, PostgreSQL",
+    "section": "building",
+    "demo": null
+  },
+  {
+    "repo": "Text_Distance_Rust",
+    "pitch": "Rust port of the Python `textdistance` library with 30 sequence-distance algorithms, CLI, unit and integration tests, and a Python differential-fuzzing harness",
+    "stack": "Rust, Python",
+    "section": "shipped",
+    "demo": null
+  },
+  {
+    "repo": "My-Blog",
+    "pitch": "Flask blogging and discussion platform on DynamoDB and S3 with role-based access control, Argon2id hashing, CSRF/SSRF protections, pytest suite, and Docker/Nginx configs",
+    "stack": "Python, Flask, DynamoDB, S3",
+    "section": "shipped",
+    "demo": null
+  },
+  {
+    "repo": "tea-social-mern",
+    "pitch": "Full-stack MERN social media app with posts, stories, reels, real-time chat and admin moderation, built as a Wipro training capstone",
+    "stack": "React, Express, MongoDB, Socket.IO",
+    "section": "shipped",
+    "demo": null
+  },
+  {
+    "repo": "Etamax2026",
+    "pitch": "Event registration platform for college's Etamax 2026 fest with Upstash Redis rate limiting, Razorpay payments, and admin dashboards",
+    "stack": "Next.js, MongoDB, Redis",
+    "section": "shipped",
+    "demo": null
+  }
+]
