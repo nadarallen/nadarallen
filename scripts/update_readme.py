@@ -11,6 +11,8 @@ from urllib.parse import urlparse
 
 GITHUB_OWNER = "nadarallen"
 VALID_SECTIONS = frozenset({"shipped", "building"})
+START_MARKER = "<!-- projects:start -->"
+END_MARKER = "<!-- projects:end -->"
 
 
 @dataclass(frozen=True)
@@ -172,3 +174,25 @@ def render_section(
         )
 
     return "\n".join(lines)
+
+
+def splice(readme_text: str, generated: str) -> str:
+    """Replace only the content between the projects markers in readme_text."""
+    start_count = readme_text.count(START_MARKER)
+    end_count = readme_text.count(END_MARKER)
+    if start_count == 0 or end_count == 0:
+        raise ValueError("Missing projects start or end marker")
+    if start_count > 1 or end_count > 1:
+        raise ValueError("Duplicate projects start or end marker")
+
+    start_idx = readme_text.index(START_MARKER)
+    end_idx = readme_text.index(END_MARKER)
+    if start_idx >= end_idx:
+        raise ValueError("Projects markers are out of order")
+
+    prefix = readme_text[: start_idx + len(START_MARKER)]
+    suffix = readme_text[end_idx:]
+    body = generated.strip("\n")
+    middle = f"\n{body}\n" if body else "\n"
+    result = f"{prefix}{middle}{suffix}"
+    return result.rstrip("\n") + "\n"
