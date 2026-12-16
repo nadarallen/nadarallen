@@ -192,7 +192,7 @@ The build handoff for Google Antigravity. Work **milestone by milestone, task by
 ### T6.2 Test gaps
 - **Files:** `tests/`, the docstring of `scripts/update_readme.py`.
 - **Change:** add `language` to `tests/fixtures/repos.json` and the docstring; a golden test that the committed fixture, `projects.json` and `README.md` agree; `test_status_non_string_language_is_planning`; workflow tests for the cron, concurrency, timeout, diff guard and main-only condition, with paths anchored to the repo root; a plain `TemporaryDirectory` cleanup in `tests/test_cli.py`.
-- **DoD:** all pass from the repo root and from `tests/`'s parent path given as `-s`.
+- **DoD:** all pass when run from the repo root, and from another directory with `-s <repo>/tests -t <repo>`.
 
 ### T6.3 Generator and workflow nits
 - **Files:** `scripts/update_readme.py`, `.github/workflows/update-readme.yml`, `tests/`.
