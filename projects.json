@@ -57,10 +57,10 @@
   },
   {
     "repo": "Text_Distance_Rust",
-    "pitch": "Rust port of the Python `textdistance` library with 30 sequence-distance algorithms, CLI, unit and integration tests, and a Python differential-fuzzing harness",
+    "pitch": "Rust port of the Python `textdistance` library with 30 sequence-distance algorithms, CLI, unit and integration tests, and a Python differential-fuzzing harness; team project",
     "stack": "Rust, Python",
     "section": "shipped",
-    "demo": null
+    "demo": "https://text-distance-rust.vercel.app"
   },
   {
     "repo": "My-Blog",
@@ -78,9 +78,9 @@
   },
   {
     "repo": "Etamax2026",
-    "pitch": "Event registration platform for college's Etamax 2026 fest with Upstash Redis rate limiting, Razorpay payments, and admin dashboards",
+    "pitch": "Event registration platform for college's Etamax 2026 fest with Upstash Redis rate limiting, Razorpay payments, and admin dashboards, built with a four-person team",
     "stack": "Next.js, MongoDB, Redis",
     "section": "shipped",
-    "demo": null
+    "demo": "https://etamax2026.in"
   }
 ]

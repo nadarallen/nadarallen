@@ -168,6 +168,12 @@ def _format_status_cell(
     return _escape_cell(status)
 
 
+_SECTION_HEADINGS = (
+    ("shipped", "### Shipped"),
+    ("building", "### Building now"),
+)
+
+
 def render_section(
     section: str,
     configs: Sequence[ProjectConfig],
@@ -181,10 +187,17 @@ def render_section(
     if not rows:
         return ""
 
-    lines = [
-        "| Project | What it will be | Stack | Status |",
-        "|---|---|---|---|",
-    ]
+    include_status = section == "building"
+    if include_status:
+        lines = [
+            "| Project | What it will be | Stack | Status |",
+            "|---|---|---|---|",
+        ]
+    else:
+        lines = [
+            "| Project | What it does | Stack |",
+            "|---|---|---|",
+        ]
     for cfg in rows:
         entry = repo_data.get(cfg.repo, {})
         repo_json = entry.get("repo") if isinstance(entry, Mapping) else None
@@ -210,12 +223,25 @@ def render_section(
             pitch_cell = f"{pitch_cell} ([Demo]({cfg.demo}))"
 
         stack_cell = _escape_cell(cfg.stack)
-        status_cell = _format_status_cell(repo_json, release_json)
-        lines.append(
-            f"| {project_cell} | {pitch_cell} | {stack_cell} | {status_cell} |"
-        )
+        cells = [project_cell, pitch_cell, stack_cell]
+        if include_status:
+            cells.append(_format_status_cell(repo_json, release_json))
+        lines.append(f"| {' | '.join(cells)} |")
 
     return "\n".join(lines)
+
+
+def render_projects(
+    configs: Sequence[ProjectConfig],
+    repo_data: Mapping[str, Mapping[str, Any]],
+) -> str:
+    """Render Shipped and Building now subsections in order, omitting empty ones."""
+    blocks: list[str] = []
+    for section, heading in _SECTION_HEADINGS:
+        table = render_section(section, configs, repo_data)
+        if table:
+            blocks.append(f"{heading}\n\n{table}")
+    return "\n\n".join(blocks)
 
 
 def splice(readme_text: str, generated: str) -> str:
@@ -389,7 +415,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             repo_data = fetch_repo_data(configs, token=token)
 
-        generated = render_section("building", configs, repo_data)
+        generated = render_projects(configs, repo_data)
         updated_readme = splice(original_readme, generated)
 
         if args.check:

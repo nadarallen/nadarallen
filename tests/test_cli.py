@@ -62,6 +62,13 @@ class TestCLI(unittest.TestCase):
                             "section": "building",
                             "demo": None,
                         },
+                        {
+                            "repo": "Text_Distance_Rust",
+                            "pitch": "Rust port; team project",
+                            "stack": "Rust, Python",
+                            "section": "shipped",
+                            "demo": "https://text-distance-rust.vercel.app",
+                        },
                     ]
                 ),
                 encoding="utf-8",
@@ -121,6 +128,13 @@ class TestCLI(unittest.TestCase):
         )
         self.assertEqual(rc, 0)
         text = readme_path.read_text(encoding="utf-8")
+        self.assertLess(text.index("### Shipped"), text.index("### Building now"))
+        self.assertIn(
+            "| [Text_Distance_Rust](https://github.com/nadarallen/Text_Distance_Rust) "
+            "| Rust port; team project ([Demo](https://text-distance-rust.vercel.app)) "
+            "| Rust, Python |",
+            text,
+        )
         self.assertIn(
             "[released v0.1.0](https://github.com/nadarallen/hostpulse/releases/tag/v0.1.0)",
             text,
@@ -234,6 +248,12 @@ class TestCLI(unittest.TestCase):
 
         self.assertEqual(rc, 0)
         text = readme_path.read_text(encoding="utf-8")
+        self.assertIn(
+            "| [Text_Distance_Rust](https://github.com/nadarallen/Text_Distance_Rust) "
+            "| Rust port; team project ([Demo](https://text-distance-rust.vercel.app)) "
+            "| Rust, Python |",
+            text,
+        )
         self.assertIn(
             "| [hostpulse](https://github.com/nadarallen/hostpulse) | Host monitor | Go | planning |",
             text,

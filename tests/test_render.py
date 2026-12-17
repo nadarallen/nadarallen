@@ -1,6 +1,11 @@
 import unittest
 
-from scripts.update_readme import ProjectConfig, derive_status, render_section
+from scripts.update_readme import (
+    ProjectConfig,
+    derive_status,
+    render_projects,
+    render_section,
+)
 
 
 class TestRender(unittest.TestCase):
@@ -137,6 +142,68 @@ class TestRender(unittest.TestCase):
         self.assertEqual(first, second)
         # Config order preserved: b appears before a
         self.assertLess(first.index("[b]"), first.index("[a]"))
+
+    def test_render_two_sections_order(self) -> None:
+        shipped = ProjectConfig(
+            repo="alpha", pitch="Shipped tool", stack="Rust", section="shipped"
+        )
+        building = ProjectConfig(
+            repo="beta", pitch="Building tool", stack="Go", section="building"
+        )
+
+        both = render_projects([building, shipped], {})
+        self.assertIn("### Shipped", both)
+        self.assertIn("### Building now", both)
+        self.assertLess(both.index("### Shipped"), both.index("### Building now"))
+
+        only_building = render_projects([building], {})
+        self.assertNotIn("### Shipped", only_building)
+        self.assertIn("### Building now", only_building)
+
+        only_shipped = render_projects([shipped], {})
+        self.assertIn("### Shipped", only_shipped)
+        self.assertNotIn("### Building now", only_shipped)
+
+        self.assertEqual(render_projects([], {}), "")
+
+    def test_shipped_section_omits_status_column(self) -> None:
+        configs = [
+            ProjectConfig(
+                repo="Text_Distance_Rust",
+                pitch="Rust port; team project",
+                stack="Rust, Python",
+                section="shipped",
+                demo="https://text-distance-rust.vercel.app",
+            ),
+            ProjectConfig(
+                repo="My-Blog",
+                pitch="Flask blog",
+                stack="Python, Flask",
+                section="shipped",
+                demo=None,
+            ),
+        ]
+        # Even if repo_data contains release info, shipped rows ignore status.
+        repo_data = {
+            "Text_Distance_Rust": {
+                "repo": {"topics": ["status-planning"]},
+                "release": {"tag_name": "v1.0.0", "draft": False, "prerelease": False},
+            }
+        }
+        rendered = render_section("shipped", configs, repo_data)
+        lines = rendered.splitlines()
+        self.assertEqual(lines[0], "| Project | What it does | Stack |")
+        self.assertEqual(lines[1], "|---|---|---|")
+        self.assertNotIn("Status", rendered)
+        self.assertNotIn("released", rendered)
+        self.assertNotIn("planning", rendered)
+        self.assertEqual(lines[2].count("|"), 4)
+        self.assertIn(
+            "Rust port; team project ([Demo](https://text-distance-rust.vercel.app))",
+            lines[2],
+        )
+        self.assertEqual(lines[3].count("|"), 4)
+        self.assertNotIn("Demo", lines[3])
 
 
 if __name__ == "__main__":

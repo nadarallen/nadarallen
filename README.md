@@ -20,9 +20,20 @@ security and DevOps: building services that are tested, observable and safe by d
 
 ## Projects
 
-These projects are built in the open, and each README says plainly what works so far.
+Shipped work and projects I'm building in the open — each README says plainly what works so far.
 
 <!-- projects:start -->
+### Shipped
+
+| Project | What it does | Stack |
+|---|---|---|
+| [Text_Distance_Rust](https://github.com/nadarallen/Text_Distance_Rust) | Rust port of the Python `textdistance` library with 30 sequence-distance algorithms, CLI, unit and integration tests, and a Python differential-fuzzing harness; team project ([Demo](https://text-distance-rust.vercel.app)) | Rust, Python |
+| [My-Blog](https://github.com/nadarallen/My-Blog) | Flask blogging and discussion platform on DynamoDB and S3 with role-based access control, Argon2id hashing, CSRF/SSRF protections, pytest suite, and Docker/Nginx configs | Python, Flask, DynamoDB, S3 |
+| [tea-social-mern](https://github.com/nadarallen/tea-social-mern) | Full-stack MERN social media app with posts, stories, reels, real-time chat and admin moderation, built as a Wipro training capstone | React, Express, MongoDB, Socket.IO |
+| [Etamax2026](https://github.com/nadarallen/Etamax2026) | Event registration platform for college's Etamax 2026 fest with Upstash Redis rate limiting, Razorpay payments, and admin dashboards, built with a four-person team ([Demo](https://etamax2026.in)) | Next.js, MongoDB, Redis |
+
+### Building now
+
 | Project | What it will be | Stack | Status |
 |---|---|---|---|
 | [hostpulse](https://github.com/nadarallen/hostpulse) | Single static binary that monitors a Linux host, its Docker containers and endpoints, with Prometheus metrics, a Grafana dashboard and a check CLI | Go | [released v0.1.0](https://github.com/nadarallen/hostpulse/releases/tag/v0.1.0) |
@@ -34,19 +45,3 @@ These projects are built in the open, and each README says plainly what works so
 | [ctf-arena](https://github.com/nadarallen/ctf-arena) | Lightweight Jeopardy-style CTF platform for college clubs: hashed flags, rate limiting, live SSE scoreboard, YAML challenge import | Next.js, PostgreSQL | planning |
 | [pulseboard](https://github.com/nadarallen/pulseboard) | Status page and incident tracker: uptime checks, incident timelines and Prometheus Alertmanager ingest | Next.js, PostgreSQL | planning |
 <!-- projects:end -->
-
-## Existing work
-
-- **[Text_Distance_Rust](https://github.com/nadarallen/Text_Distance_Rust)**: a Rust port of the Python
-  `textdistance` library with 30 sequence-distance algorithms (Levenshtein, Jaro-Winkler, Needleman-Wunsch,
-  NCD and more), a CLI, unit and integration tests, and a Python harness that differential-fuzzes the port
-  against the original. Team project.
-- **[My-Blog](https://github.com/nadarallen/My-Blog)**: a Flask blogging and discussion platform on DynamoDB
-  and S3 with role-based access control, Argon2id hashing, CSRF/SSRF protections, a pytest suite with mocked
-  AWS, and Docker/Nginx deployment configs.
-- **[Tea](https://github.com/nadarallen/tea-social-mern)**: a full-stack MERN social media app (React/Vite,
-  Express, MongoDB, Socket.IO) with posts, stories, reels, real-time chat and admin moderation, built as a
-  Wipro training capstone. CI runs the API tests against MongoDB and the frontend tests and build.
-- **[Etamax2026](https://github.com/nadarallen/Etamax2026)**: event registration platform for my college's
-  Etamax 2026 fest (Next.js, MongoDB, Upstash Redis rate limiting, Razorpay payments, admin dashboards),
-  built with a four-person team.
