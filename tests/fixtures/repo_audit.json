@@ -1,0 +1,72 @@
+{
+  "repos": [
+    {
+      "name": "alpha-cli",
+      "html_url": "https://github.com/nadarallen/alpha-cli",
+      "description": "Fast log parser CLI",
+      "fork": false,
+      "archived": false,
+      "topics": ["cli", "python"],
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT"
+      },
+      "pushed_at": "2026-12-01T10:00:00Z",
+      "private": false
+    },
+    {
+      "name": "bare-tool",
+      "html_url": "https://github.com/nadarallen/bare-tool",
+      "description": "",
+      "fork": false,
+      "archived": false,
+      "topics": [],
+      "license": null,
+      "pushed_at": "2026-11-15T08:30:00Z",
+      "private": false
+    },
+    {
+      "name": "forked-sample",
+      "html_url": "https://github.com/nadarallen/forked-sample",
+      "description": "Upstream library fork",
+      "fork": true,
+      "archived": false,
+      "topics": ["library"],
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0"
+      },
+      "pushed_at": "2026-10-01T12:00:00Z",
+      "private": false
+    },
+    {
+      "name": "pinned-empty",
+      "html_url": "https://github.com/nadarallen/pinned-empty",
+      "description": null,
+      "fork": false,
+      "archived": false,
+      "topics": ["tooling"],
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT"
+      },
+      "pushed_at": "2026-11-20T00:00:00Z",
+      "private": false
+    },
+    {
+      "name": "dusty-experiment",
+      "html_url": "https://github.com/nadarallen/dusty-experiment",
+      "description": "",
+      "fork": false,
+      "archived": false,
+      "topics": [],
+      "license": null,
+      "pushed_at": "2024-06-01T00:00:00Z",
+      "private": false
+    }
+  ],
+  "pinned": ["alpha-cli", "forked-sample", "pinned-empty"]
+}
