@@ -29,7 +29,7 @@ The build handoff for Google Antigravity. Work **milestone by milestone, task by
 - [x] **P2 Automation**: [x] T2.1
 - [ ] **P3 Content redesign**: [ ] T3.0 [ ] T3.2 · T3.1 [ ] (highlights and badges; blocked until the user confirms the facts file)
 - [ ] **P4 Repo hygiene report**: [ ] T4.1
-- [ ] **P5 Manual steps checklist**: [ ] T5.1
+- [x] **P5 Manual steps checklist**: [x] T5.1
 - [ ] **P6 Hardening**: [ ] T6.1 [ ] T6.2 [ ] T6.3
 
 7 milestones (P0–P6), 15 tasks.
