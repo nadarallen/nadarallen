@@ -13,7 +13,8 @@
         "monitoring",
         "prometheus",
         "prometheus-exporter"
-      ]
+      ],
+      "language": "Go"
     },
     "release": {
       "tag_name": "v0.1.0",
@@ -36,7 +37,8 @@
         "security-headers",
         "tls",
         "web-security"
-      ]
+      ],
+      "language": "Rust"
     },
     "release": null
   },
@@ -53,7 +55,8 @@
         "python",
         "security",
         "ssrf"
-      ]
+      ],
+      "language": "Python"
     },
     "release": null
   },
@@ -71,7 +74,8 @@
         "nodejs",
         "secret-detection",
         "typescript"
-      ]
+      ],
+      "language": null
     },
     "release": null
   },
@@ -89,7 +93,8 @@
         "rate-limiter",
         "rate-limiting",
         "redis"
-      ]
+      ],
+      "language": "Go"
     },
     "release": null
   },
@@ -107,7 +112,8 @@
         "python",
         "rag",
         "retrieval-augmented-generation"
-      ]
+      ],
+      "language": null
     },
     "release": null
   },
@@ -125,7 +131,8 @@
         "postgresql",
         "server-sent-events",
         "typescript"
-      ]
+      ],
+      "language": null
     },
     "release": null
   },
@@ -143,7 +150,8 @@
         "status-page",
         "typescript",
         "uptime-monitoring"
-      ]
+      ],
+      "language": null
     },
     "release": null
   }
