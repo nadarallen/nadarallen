@@ -1,10 +1,10 @@
-# Hi, I'm Allen Nadar
+# Hi, I'm Allen Salmo
 
 B.Tech Computer Science student (graduating **May 2027**), open to **remote** roles and internships in
 **backend**, **full-stack** and **security** engineering. I'm most interested in backend systems, application
 security and DevOps: building services that are tested, observable and safe by default.
 
-[LinkedIn](https://www.linkedin.com/in/allen-salmo/)
+[LinkedIn](https://www.linkedin.com/in/allen-salmo/) · [Email](mailto:allensalmo@outlook.com)
 
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/allensalmo)
 
