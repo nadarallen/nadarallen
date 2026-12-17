@@ -29,7 +29,6 @@ Shipped work and projects I'm building in the open — each README says plainly 
 |---|---|---|
 | [Text_Distance_Rust](https://github.com/nadarallen/Text_Distance_Rust) | Rust port of the Python `textdistance` library with 30 sequence-distance algorithms, CLI, unit and integration tests, and a Python differential-fuzzing harness; team project ([Demo](https://text-distance-rust.vercel.app)) | Rust, Python |
 | [My-Blog](https://github.com/nadarallen/My-Blog) | Flask blogging and discussion platform on DynamoDB and S3 with role-based access control, Argon2id hashing, CSRF/SSRF protections, pytest suite, and Docker/Nginx configs | Python, Flask, DynamoDB, S3 |
-| [tea-social-mern](https://github.com/nadarallen/tea-social-mern) | Full-stack MERN social media app with posts, stories, reels, real-time chat and admin moderation, built as a Wipro training capstone | React, Express, MongoDB, Socket.IO |
 | [Etamax2026](https://github.com/nadarallen/Etamax2026) | Event registration platform for college's Etamax 2026 fest with Upstash Redis rate limiting, Razorpay payments, and admin dashboards, built with a four-person team ([Demo](https://etamax2026.in)) | Next.js, MongoDB, Redis |
 
 ### Building now
