@@ -70,13 +70,6 @@
     "demo": null
   },
   {
-    "repo": "tea-social-mern",
-    "pitch": "Full-stack MERN social media app with posts, stories, reels, real-time chat and admin moderation, built as a Wipro training capstone",
-    "stack": "React, Express, MongoDB, Socket.IO",
-    "section": "shipped",
-    "demo": null
-  },
-  {
     "repo": "Etamax2026",
     "pitch": "Event registration platform for college's Etamax 2026 fest with Upstash Redis rate limiting, Razorpay payments, and admin dashboards, built with a four-person team",
     "stack": "Next.js, MongoDB, Redis",

@@ -184,7 +184,7 @@ class TestConfig(unittest.TestCase):
     def test_real_projects_json_is_valid(self) -> None:
         configs = load_config(Path("projects.json"))
         self.assertEqual(configs[0].repo, "hostpulse")
-        self.assertEqual(len(configs), 12)
+        self.assertEqual(len(configs), 11)
 
 
 if __name__ == "__main__":
