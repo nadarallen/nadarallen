@@ -205,6 +205,32 @@ class TestRender(unittest.TestCase):
         self.assertEqual(lines[3].count("|"), 4)
         self.assertNotIn("Demo", lines[3])
 
+    def test_major_section_has_role_column(self) -> None:
+        cfg = ProjectConfig(
+            repo="fork",
+            pitch="Team project",
+            stack="Python",
+            section="major",
+            role="Trained the model",
+        )
+        rendered = render_section("major", [cfg], {})
+        self.assertIn("| Project | What it is | My role | Stack |", rendered)
+        self.assertIn("| Team project | Trained the model | Python |", rendered)
+
+    def test_section_order_shipped_major_early(self) -> None:
+        configs = [
+            ProjectConfig(repo="e", pitch="Early", stack="Py", section="early"),
+            ProjectConfig(
+                repo="m", pitch="Major", stack="Py", section="major", role="Role"
+            ),
+            ProjectConfig(repo="s", pitch="Shipped", stack="Go", section="shipped"),
+        ]
+        out = render_projects(configs, {})
+        self.assertLess(out.index("### Shipped"), out.index("### Major projects"))
+        self.assertLess(
+            out.index("### Major projects"), out.index("### Early ML projects")
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

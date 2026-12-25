@@ -42,7 +42,7 @@ GITHUB_API_VERSION = "2022-11-28"
 REQUEST_TIMEOUT_SECONDS = 10
 MAX_5XX_RETRIES = 2
 RETRY_BACKOFF_SECONDS = 0.25
-VALID_SECTIONS = frozenset({"shipped", "building"})
+VALID_SECTIONS = frozenset({"shipped", "major", "early", "building"})
 START_MARKER = "<!-- projects:start -->"
 END_MARKER = "<!-- projects:end -->"
 _REPO_NAME_RE = re.compile(r"[A-Za-z0-9._-]+")
@@ -58,6 +58,7 @@ class ProjectConfig:
     stack: str
     section: str
     demo: str | None = None
+    role: str | None = None
 
 
 def _validate_demo(demo: object, repo: str) -> str | None:
@@ -100,8 +101,15 @@ def _parse_entry(raw: object, seen_repos: set[str]) -> ProjectConfig:
         )
 
     demo = _validate_demo(raw.get("demo"), repo)
+
+    role = raw.get("role")
+    if role is not None and (not isinstance(role, str) or not role.strip()):
+        raise ValueError(f"Project {repo!r} 'role' must be a non-empty string or null")
+    if section == "major" and role is None:
+        raise ValueError(f"Project {repo!r} in section 'major' needs a 'role'")
+
     return ProjectConfig(
-        repo=repo, pitch=pitch, stack=stack, section=section, demo=demo
+        repo=repo, pitch=pitch, stack=stack, section=section, demo=demo, role=role
     )
 
 
@@ -170,6 +178,8 @@ def _format_status_cell(
 
 _SECTION_HEADINGS = (
     ("shipped", "### Shipped"),
+    ("major", "### Major projects"),
+    ("early", "### Early ML projects"),
     ("building", "### Building now"),
 )
 
@@ -188,9 +198,15 @@ def render_section(
         return ""
 
     include_status = section == "building"
+    include_role = section == "major"
     if include_status:
         lines = [
             "| Project | What it will be | Stack | Status |",
+            "|---|---|---|---|",
+        ]
+    elif include_role:
+        lines = [
+            "| Project | What it is | My role | Stack |",
             "|---|---|---|---|",
         ]
     else:
@@ -223,7 +239,10 @@ def render_section(
             pitch_cell = f"{pitch_cell} ([Demo]({cfg.demo}))"
 
         stack_cell = _escape_cell(cfg.stack)
-        cells = [project_cell, pitch_cell, stack_cell]
+        if include_role:
+            cells = [project_cell, pitch_cell, _escape_cell(cfg.role or ""), stack_cell]
+        else:
+            cells = [project_cell, pitch_cell, stack_cell]
         if include_status:
             cells.append(_format_status_cell(repo_json, release_json))
         lines.append(f"| {' | '.join(cells)} |")
@@ -235,7 +254,7 @@ def render_projects(
     configs: Sequence[ProjectConfig],
     repo_data: Mapping[str, Mapping[str, Any]],
 ) -> str:
-    """Render Shipped and Building now subsections in order, omitting empty ones."""
+    """Render Shipped, Major projects, Early ML projects and Building now subsections in order, omitting empty ones."""
     blocks: list[str] = []
     for section, heading in _SECTION_HEADINGS:
         table = render_section(section, configs, repo_data)

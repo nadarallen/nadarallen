@@ -1,8 +1,29 @@
 # Hi, I'm Allen Salmo
 
-B.Tech Computer Science student (graduating **May 2027**), open to **remote** roles and internships in
-**backend**, **full-stack** and **security** engineering. I'm most interested in backend systems, application
-security and DevOps: building services that are tested, observable and safe by default.
+```
+┌──(allen㉿github)-[~]
+└─$ whoami
+   ___   __   __   _____  __
+  / _ | / /  / /  / __/ |/ /
+ / __ |/ /__/ /__/ _//    /
+/_/ |_/____/____/___/_/|_/
+  security · backend · full-stack
+└─$ cat about_me.txt
+```
+
+## About me
+
+I'm a Computer Science undergrad (graduating **May 2027**) who learns how systems break so I can build them
+safely. My work sits between cybersecurity and full-stack development: backend services, Python automation,
+and the security habits that keep them honest.
+
+- President of my college's Cyber Security Club, and I compete in CTFs
+- Interned at Domach Technologies in data center engineering (2025)
+- Technical Head on the Student Council (2026)
+- Building open source tools for monitoring, rate limiting and web security
+- Applying to open source mentorship programs like GSoC, LFX and Outreachy
+
+Open to **remote** roles and internships in **backend**, **full-stack** and **security** engineering.
 
 [LinkedIn](https://www.linkedin.com/in/allen-salmo/) · [Email](mailto:allensalmo@outlook.com)
 
@@ -16,11 +37,11 @@ security and DevOps: building services that are tested, observable and safe by d
 - **Data:** MongoDB / Mongoose, Redis, Amazon DynamoDB, Amazon S3
 - **Testing & tooling:** pytest + moto, Node test runner + Supertest, Vitest, Cargo test, Docker, Nginx, GitHub Actions
 - **Security practice:** Argon2id password hashing, RBAC, CSRF/SSRF protection, input sanitisation, rate limiting
-- **Learning now (via the projects below):** Go, PostgreSQL + pgvector, Prometheus, SARIF
+- **Learning now:** Go, PostgreSQL + pgvector, Prometheus, SARIF
 
 ## Projects
 
-Shipped work and projects I'm building in the open — each README says plainly what works so far.
+Finished projects and the team projects I'm proudest of, with what I built in each.
 
 <!-- projects:start -->
 ### Shipped
@@ -28,19 +49,23 @@ Shipped work and projects I'm building in the open — each README says plainly 
 | Project | What it does | Stack |
 |---|---|---|
 | [Text_Distance_Rust](https://github.com/nadarallen/Text_Distance_Rust) | Rust port of the Python `textdistance` library with 30 sequence-distance algorithms, CLI, unit and integration tests, and a Python differential-fuzzing harness; team project ([Demo](https://text-distance-rust.vercel.app)) | Rust, Python |
-| [My-Blog](https://github.com/nadarallen/My-Blog) | Flask blogging and discussion platform on DynamoDB and S3 with role-based access control, Argon2id hashing, CSRF/SSRF protections, pytest suite, and Docker/Nginx configs | Python, Flask, DynamoDB, S3 |
+| [hostpulse](https://github.com/nadarallen/hostpulse) | Single static binary that monitors a Linux host, its Docker containers and endpoints, with Prometheus metrics, a Grafana dashboard and a check CLI; v0.1.0 released | Go |
 | [Etamax2026](https://github.com/nadarallen/Etamax2026) | Event registration platform for college's Etamax 2026 fest with Upstash Redis rate limiting, Razorpay payments, and admin dashboards, built with a four-person team ([Demo](https://etamax2026.in)) | Next.js, MongoDB, Redis |
+| [Agnels_techmania](https://github.com/nadarallen/Agnels_techmania) | Induction Motor Health Monitoring System, 3rd place at Agnel's Techmania Hackathon: ESP32 telemetry, FastAPI signal processing and fault prediction, React dashboard and Flutter app | ESP32, FastAPI, React, Flutter |
 
-### Building now
+### Major projects
 
-| Project | What it will be | Stack | Status |
+| Project | What it is | My role | Stack |
 |---|---|---|---|
-| [hostpulse](https://github.com/nadarallen/hostpulse) | Single static binary that monitors a Linux host, its Docker containers and endpoints, with Prometheus metrics, a Grafana dashboard and a check CLI | Go | [released v0.1.0](https://github.com/nadarallen/hostpulse/releases/tag/v0.1.0) |
-| [websec-audit](https://github.com/nadarallen/websec-audit) | Passive web-security posture auditor CLI: headers, CSP, HSTS, CORS, cookies, TLS; table, JSON and SARIF output for CI | Rust | in progress |
-| [pinhttpx](https://github.com/nadarallen/pinhttpx) | SSRF-safe httpx transports and clients: validate every resolved IP, pin the connection against DNS rebinding, re-check redirects | Python | in progress |
-| [envguard](https://github.com/nadarallen/envguard) | Zero-dependency CLI + library that validates `.env` files against a typed schema and catches drift and leaked secrets | TypeScript | planning |
-| [ratelimitd](https://github.com/nadarallen/ratelimitd) | Distributed rate limiter: token bucket, GCRA and sliding-window log over in-memory or Redis (atomic Lua), HTTP/gRPC APIs | Go | in progress |
-| [ragdesk](https://github.com/nadarallen/ragdesk) | Self-hostable chat-with-your-docs API with hybrid search, cited answers, eval in CI and free-tier LLM budget guards | Python, FastAPI, pgvector | planning |
-| [ctf-arena](https://github.com/nadarallen/ctf-arena) | Lightweight Jeopardy-style CTF platform for college clubs: hashed flags, rate limiting, live SSE scoreboard, YAML challenge import | Next.js, PostgreSQL | planning |
-| [pulseboard](https://github.com/nadarallen/pulseboard) | Status page and incident tracker: uptime checks, incident timelines and Prometheus Alertmanager ingest | Next.js, PostgreSQL | planning |
+| [power-quality-detector-and-classifier](https://github.com/nadarallen/power-quality-detector-and-classifier) | Detects and classifies 8 power quality disturbances on a simulated IEEE 9-bus grid, from the Simulink model to signal features and ML (99.92% on the locked test set); live Simulink demo next | 2026 college major project: I built the 9-bus Simulink model, the disturbance datasets and the ML pipeline | MATLAB/Simulink, Python |
+| [hyperspectral-early-crop-disease-detection](https://github.com/nadarallen/hyperspectral-early-crop-disease-detection) | Early crop disease detection from hyperspectral images with a HybridSN 3D+2D CNN (92.8% validation accuracy); team college major project | Data cleaning and training the convolutional layers | Python, TensorFlow |
+| [Agnel-Guardian-Portal](https://github.com/nadarallen/Agnel-Guardian-Portal) | OCR and analytics for PTA feedback forms using Google Cloud Vision; team project | Login and security, user admin and messaging | FastAPI, React, MongoDB |
+| [EduGraph-Mini-Project-TY-](https://github.com/nadarallen/EduGraph-Mini-Project-TY-) | GraphEdu, an adaptive learning platform: Neo4j knowledge graph, GCN mastery prediction with Bayesian uncertainty, Gemini-generated questions by Bloom's level; team project | Presented it with the team at Avishkar 2025; improved the BTL question levels and the Bayesian neural network algorithm | React, Node.js, FastAPI, PyTorch, Neo4j |
+
+### Early ML projects
+
+| Project | What it does | Stack |
+|---|---|---|
+| [Plant-disease-detection](https://github.com/nadarallen/Plant-disease-detection) | ResNet-50 tomato leaf disease classifier (11 classes, 96% validation accuracy) with a FastAPI and React app; my first image-processing project, built with Anjan Thakur and Gaurav Choithramani | Python, PyTorch, FastAPI |
+| [Ship_fuel_predictor](https://github.com/nadarallen/Ship_fuel_predictor) | Fuel-consumption prediction for vessels from distance, speed, engine power, weather and cargo load; a model I built while learning ML | Python, scikit-learn, Flask |
 <!-- projects:end -->

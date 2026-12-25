@@ -183,8 +183,44 @@ class TestConfig(unittest.TestCase):
 
     def test_real_projects_json_is_valid(self) -> None:
         configs = load_config(Path("projects.json"))
-        self.assertEqual(configs[0].repo, "hostpulse")
-        self.assertEqual(len(configs), 11)
+        self.assertEqual(configs[0].repo, "Text_Distance_Rust")
+        self.assertEqual(len(configs), 10)
+
+    def test_major_entry_requires_role(self) -> None:
+        path = self._write_config(
+            [{"repo": "fork", "pitch": "P", "stack": "Py", "section": "major"}]
+        )
+        with self.assertRaises(ValueError):
+            load_config(path)
+
+    def test_role_is_loaded(self) -> None:
+        path = self._write_config(
+            [
+                {
+                    "repo": "fork",
+                    "pitch": "P",
+                    "stack": "Py",
+                    "section": "major",
+                    "role": "Built auth",
+                }
+            ]
+        )
+        self.assertEqual(load_config(path)[0].role, "Built auth")
+
+    def test_blank_role_rejected(self) -> None:
+        path = self._write_config(
+            [
+                {
+                    "repo": "x",
+                    "pitch": "P",
+                    "stack": "Py",
+                    "section": "shipped",
+                    "role": " ",
+                }
+            ]
+        )
+        with self.assertRaises(ValueError):
+            load_config(path)
 
 
 if __name__ == "__main__":
